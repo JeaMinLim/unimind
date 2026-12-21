@@ -5,6 +5,15 @@
 *.pem
 *.key
 
+# Cloned project repositories
+/Project/
+
+# Personal AI tool settings
+CLAUDE.local.md
+AGENTS.override.md
+.claude/settings.local.json
+.claude/worktrees/
+
 # Dependencies and builds
 node_modules/
 dist/
