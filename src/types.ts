@@ -22,3 +22,19 @@ export interface CheckReport {
   wsl: WslStatus;
   clis: CliStatus[];
 }
+
+export interface ChecksResponse {
+  report: CheckReport;
+  selectedAi: string | null;
+}
+
+export interface DiscordStatus {
+  state: "disconnected" | "connecting" | "connected" | "error";
+  /** Whether a token is saved. The token itself never leaves the agent. */
+  tokenSaved: boolean;
+  botName: string | null;
+  applicationId: string | null;
+  servers: string[];
+  /** Reason for an error, in Korean. */
+  message: string | null;
+}

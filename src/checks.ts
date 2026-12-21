@@ -15,7 +15,7 @@ interface CliDefinition {
   loginHelp: string;
 }
 
-const CLI_DEFINITIONS: readonly CliDefinition[] = [
+export const CLI_DEFINITIONS: readonly CliDefinition[] = [
   {
     id: "antigravity",
     name: "Antigravity",
