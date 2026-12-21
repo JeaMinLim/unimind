@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>유니마인드</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>유니마인드</h1>
+      <p class="notice">신뢰할 수 있는 사람들끼리만 사용하세요. 다른 참여자의 요청과 저장소 내용에 따라 이 PC에서 AI가 실행됩니다.</p>
+      <div class="line">
+        <h2>시작 점검</h2>
+        <button id="recheck" type="button">다시 점검</button>
+      </div>
+      <p id="status" role="status"></p>
+      <div id="results" hidden>
+        <h3>AI</h3>
+        <ul id="clis"></ul>
+        <h3>PC</h3>
+        <ul id="system"></ul>
+        <p class="note">작업 폴더 밖 접근이 막히는지는 아직 점검하지 않습니다. 이 결과만으로 안전하다고 판단하지 마세요.</p>
+      </div>
+    </main>
+  </body>
+</html>
