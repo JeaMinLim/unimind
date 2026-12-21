@@ -1,0 +1,20 @@
+{
+  "name": "unimind",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Everyone's AI, One Result",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && tsc -p tsconfig.ui.json",
+    "start": "npm run build --silent && node dist/src/main.js",
+    "test": "npm run build --silent && node --test \"dist/test/*.test.js\""
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^7.1.2"
+  }
+}
