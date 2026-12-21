@@ -54,7 +54,7 @@ unimind/                 유니마인드 (에이전트 프로그램)
 
 - `Project` 폴더는 유니마인드의 `.gitignore`에 넣어 두 저장소의 코드가 섞이지 않게 합니다.
 - AI는 배정된 저장소 폴더(예: `Project/todo-app`)에서만 작업합니다. 상위 폴더와 다른 프로젝트에는 접근하지 못하게 합니다.
-- 봇 토큰과 개인 설정은 유니마인드 폴더가 아닌 OS의 보안 저장소나 사용자 설정 폴더(Linux는 `~/.config/unimind/`, Windows는 `%LOCALAPPDATA%\unimind\`)에 두고, AI가 읽지 못하게 막습니다.
+- 봇 토큰과 개인 설정은 유니마인드 폴더가 아닌 OS의 보안 저장소나 사용자 설정 폴더(Linux는 `~/.config/unimind/`, macOS는 `~/Library/Application Support/unimind/` (제안), Windows는 `%LOCALAPPDATA%\unimind\`)에 두고, AI가 읽지 못하게 막습니다.
 - Claude Code는 상위 폴더의 지침 파일도 읽습니다. 유니마인드 개발용 `AGENTS.md`와 `CLAUDE.md`가 `Project/` 안의 작업에 섞이지 않도록 실행할 때 제외합니다.
 
 ## AI 실행 방식
@@ -78,9 +78,18 @@ unimind/                 유니마인드 (에이전트 프로그램)
 - 승인을 모두 건너뛰는 옵션은 사용하지 않습니다.
 - 비대화형 실행, 세션 이어 가기, 파일 접근 제한을 지원하는 CLI만 연결합니다.
 
+## 개발 언어와 UI
+
+개발 언어는 TypeScript(Node.js)입니다. 에이전트, Discord 봇, UI를 한 언어로 만듭니다.
+
+UI는 브라우저에서 여는 로컬 웹 화면입니다. 안내 문구, 점검 결과, AI와 실행 모드 선택, 작업 상태, 승인 요청을 보여 줍니다.
+
+- 화면을 닫아도 에이전트는 계속 실행됩니다.
+- 화면에서 실행 모드 변경과 승인을 하므로 같은 PC에서만 접속할 수 있게 하고, 접속 인증을 사용합니다. 다른 프로그램, 웹사이트, 실행 중인 AI가 조작하지 못해야 합니다.
+
 ## 지원 환경
 
-Linux와 Windows를 지원합니다. **Windows에서 WSL은 필수가 아닙니다.** 설치, 실행, 테스트가 모두 WSL 없이 되어야 하며, WSL은 사용자가 원할 때만 선택합니다. 처음 연결할 AI는 Antigravity입니다.
+Linux, macOS, Windows를 지원합니다. **Windows에서 WSL은 필수가 아닙니다.** 설치, 실행, 테스트가 모두 WSL 없이 되어야 하며, WSL은 사용자가 원할 때만 선택합니다. 처음 연결할 AI는 Antigravity입니다.
 
 WSL 없는 Windows에서 각 CLI의 명령 샌드박스 지원은 다음과 같습니다. (2026-12-21 공식 문서와 Windows 11 26H2 시험 기준)
 
@@ -89,6 +98,14 @@ WSL 없는 Windows에서 각 CLI의 명령 샌드박스 지원은 다음과 같�
 | [Codex](https://learn.chatgpt.com/docs/windows/windows-sandbox) | 지원 | 폴더 밖 쓰기는 막히지만 읽기는 기본으로 가능. `elevated`(관리자 승인 설치) 방식에서 막을 폴더를 `deny`로 지정해야 함. 문서에 있는 `mxc`는 0.155.1에서 설정되지 않음 |
 | [Antigravity](https://antigravity.google/docs/cli/sandbox) | 명령만 지원 | Windows 11 24H2 이상, 2026년 8월 이후 업데이트. **파일 도구, 훅, MCP는 막히지 않음** |
 | [Claude Code](https://code.claude.com/docs/en/sandboxing) | 미지원 | 파일 도구의 읽기 차단 규칙은 실행된 스크립트까지 막지 못함. `failIfUnavailable`을 켜면 샌드박스 없이 실행되지 않고 오류로 멈춤 |
+
+macOS에서 각 CLI의 명령 샌드박스 지원은 다음과 같습니다. (2026-12-21 공식 문서 기준, **실제 시험 전**)
+
+| CLI | 지원 | 확인할 내용 |
+|---|---|---|
+| [Codex](https://learn.chatgpt.com/docs/sandboxing) | 지원 (Seatbelt) | 폴더 밖 읽기가 막히는지 |
+| [Antigravity](https://antigravity.google/docs/cli/sandbox) | 지원 (Seatbelt) | 문서에는 허용하지 않은 경로가 보이지 않는다고 되어 있음. 파일 도구, 훅, MCP도 막히는지 |
+| [Claude Code](https://code.claude.com/docs/en/sandboxing) | 지원 | 폴더 밖 읽기는 기본으로 가능. `permissions.blockReadsOutsideWorkingDirectories`를 켜면 막히는지 |
 
 ## 시작 점검과 실행 모드
 
