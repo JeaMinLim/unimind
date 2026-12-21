@@ -1,0 +1,16 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Dependencies and builds
+node_modules/
+dist/
+__pycache__/
+.venv/
+
+# Logs and OS files
+*.log
+.DS_Store
